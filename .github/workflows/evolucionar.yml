@@ -1,0 +1,51 @@
+name: Proponer una mejora UX/UI
+
+on:
+  schedule:
+    - cron: '23 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ux-ui-lab-propuestas
+  cancel-in-progress: false
+
+jobs:
+  evaluar:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar una mejora medida
+        run: |
+          set -euo pipefail
+          python3 scripts/lab.py propose --apply | tee "$RUNNER_TEMP/evaluacion-ux.txt"
+          cat "$RUNNER_TEMP/evaluacion-ux.txt" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/lab.py test
+      - name: Abrir un borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- evals/rules.json; then exit 0; fi
+          open=$(gh pr list --base "$DEFAULT_BRANCH" --state open --limit 1000 \
+            --json headRefName,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("ux-ui-lab/evolucion-")))] | length')
+          if [[ "$open" != 0 ]]; then
+            echo "Hay una propuesta pendiente de revisión." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="ux-ui-lab/evolucion-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git add -- evals/rules.json
+          git commit -m "Activar una regla UX/UI evaluada"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --draft --head "$branch" --base "$DEFAULT_BRANCH" \
+            --title "Activar una regla UX/UI evaluada" --body-file "$RUNNER_TEMP/evaluacion-ux.txt"

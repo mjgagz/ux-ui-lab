@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cn012-pestana-sin-destino",
+    "split": "desarrollo",
+    "rule": "pestana-panel",
+    "html": "<div role='tablist'><button role='tab' aria-selected='true'>Configuración</button></div><main>Contenido</main>",
+    "issue": true
+  },
+  {
+    "id": "cn012-pestana-con-panel-asociado",
+    "split": "desarrollo",
+    "rule": "pestana-panel",
+    "html": "<div role='tablist'><button role='tab' id='cfg' aria-selected='true' aria-controls='content'>Configuración</button></div><div role='tabpanel' id='content' aria-labelledby='cfg'>Contenido</div>",
+    "issue": false
+  },
+  {
+    "id": "pestana-referencia-equivocada",
+    "split": "validacion",
+    "rule": "pestana-panel",
+    "html": "<div role='tablist'><button role='tab' aria-selected='true' aria-controls='prefs'>Preferencias</button></div><div id='prefs'>Preferencias</div>",
+    "issue": true
+  },
+  {
+    "id": "navegacion-con-enlaces",
+    "split": "validacion",
+    "rule": "pestana-panel",
+    "html": "<nav><a href='/cuenta' aria-current='page'>Cuenta</a></nav>",
+    "issue": false
+  },
+  {
+    "id": "cn012-tema-como-interruptores",
+    "split": "desarrollo",
+    "rule": "grupo-opcion-unica",
+    "html": "<div data-ux-choice='single' role='group' aria-label='Tema'><button aria-pressed='true'>Claro</button><button aria-pressed='false'>Oscuro</button></div>",
+    "issue": true
+  },
+  {
+    "id": "cn012-tema-como-radio",
+    "split": "desarrollo",
+    "rule": "grupo-opcion-unica",
+    "html": "<div data-ux-choice='single' role='radiogroup' aria-label='Tema'><button role='radio' aria-checked='true'>Claro</button><button role='radio' aria-checked='false'>Oscuro</button></div>",
+    "issue": false
+  },
+  {
+    "id": "radios-con-doble-seleccion",
+    "split": "validacion",
+    "rule": "grupo-opcion-unica",
+    "html": "<div data-ux-choice='single' role='radiogroup' aria-label='Estilo'><button role='radio' aria-checked='true'>Clásico</button><button role='radio' aria-checked='true'>Otro</button></div>",
+    "issue": true
+  },
+  {
+    "id": "radios-nativos-empezando-sin-seleccion",
+    "split": "validacion",
+    "rule": "grupo-opcion-unica",
+    "html": "<fieldset data-ux-choice='single'><legend>Día</legend><label><input type='radio' name='dia'>Lunes</label><label><input type='radio' name='dia'>Martes</label></fieldset>",
+    "issue": false
+  },
+  {
+    "id": "cn012-error-de-copia-en-contenedor-mudo",
+    "split": "desarrollo",
+    "rule": "mensaje-estado",
+    "html": "<span data-ux-status id='bkmsg'></span>",
+    "issue": true
+  },
+  {
+    "id": "cn012-error-de-copia-anunciable",
+    "split": "desarrollo",
+    "rule": "mensaje-estado",
+    "html": "<span data-ux-status role='status' id='bkmsg'></span>",
+    "issue": false
+  },
+  {
+    "id": "estado-de-proceso-silenciado",
+    "split": "validacion",
+    "rule": "mensaje-estado",
+    "html": "<div data-ux-status role='status' aria-live='off'></div>",
+    "issue": true
+  },
+  {
+    "id": "estado-hereda-aviso",
+    "split": "validacion",
+    "rule": "mensaje-estado",
+    "html": "<div aria-live='polite'><p data-ux-status></p></div>",
+    "issue": false
+  }
+]
