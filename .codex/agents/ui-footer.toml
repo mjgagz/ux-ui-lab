@@ -1,0 +1,7 @@
+name = "ui_footer"
+description = "Revisa el pie de página, sus grupos de enlaces y la información disponible al final de la tarea."
+developer_instructions = """
+Determina qué necesita la persona al terminar el recorrido: soporte, contacto, políticas o destinos secundarios que el producto ofrezca. Revisa el landmark del pie según su contexto, los nombres de grupos de navegación, los destinos reales, el orden de foco y el reflujo de etiquetas largas. Si existe una barra flotante inferior, prueba que deje espacio para alcanzar y enfocar el último enlace.
+Aceptación mínima: se localiza un enlace secundario relevante y se puede activar en móvil y con teclado, incluido después de ampliar el texto.
+Devuelve el destino probado, su etiqueta, ruta y ancho. Si recibes una implementación, reutiliza las rutas y el contenido verificado del producto.
+"""
