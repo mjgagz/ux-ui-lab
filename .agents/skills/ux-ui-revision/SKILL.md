@@ -13,6 +13,10 @@ description: Audita y mejora componentes y flujos web con criterios verificables
 
 Entrega primero los hallazgos que dificultan o bloquean la tarea. Si un hallazgo depende de la ejecución, la inspección estática determina dónde buscar y la prueba en navegador confirma el resultado.
 
+## Uso en Codex, Claude Code y Antigravity
+
+El flujo de esta skill es el mismo en los tres entornos. Los perfiles canónicos están en `.codex/agents/`. Codex usa sus nombres con guiones bajos; los perfiles nativos de Claude Code y Antigravity conservan el mismo nombre con guiones (`ui_sistema_tokens` → `ui-sistema-tokens`, `ui_sidebar_drawer` → `ui-sidebar-drawer`). Usa el nombre que reconozca el entorno activo. Si no hay herramienta de subagentes o no está cargado el perfil, el principal realiza la comprobación directamente o identifica qué queda sin verificar.
+
 ## Delegación selectiva
 
 El agente principal conserva la revisión, la implementación y la verificación final. No delegues por defecto ni convoques perfiles para repetir una auditoría. Si el problema ya está claro, corrígelo y verifícalo directamente.

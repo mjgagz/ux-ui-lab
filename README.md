@@ -1,12 +1,24 @@
 # Laboratorio UX/UI
 
-Skill de Codex con 15 especialistas de interfaz, cuatro perfiles transversales y un banco de casos para mejorar criterios con evidencia. Python 3.10 o posterior es suficiente para el evaluador de HTML.
+Skill para Codex, Claude Code y Google Antigravity con 15 especialistas de interfaz, cuatro perfiles transversales y un banco de casos para mejorar criterios con evidencia. Python 3.10 o posterior es suficiente para el evaluador de HTML.
 
-## Usarlo en Codex
+## Usarlo en Codex, Claude Code o Google Antigravity
 
-Abre esta carpeta como proyecto o copia `.agents/skills/ux-ui-revision/` y los perfiles de `.codex/agents/` al proyecto que quieras revisar. Consulta el [catálogo de 15 especialistas](.agents/skills/ux-ui-revision/references/especialistas.md) y elige el perfil según la tarea.
+Abre la raíz del laboratorio o copia las carpetas indicadas a la raíz del proyecto que quieras revisar. Adjunta la captura de referencia si quieres recorrer el ciclo de comparación y mejora visual.
 
-> Usa $ux-ui-revision en Configuración de CN012. Delega a ui_navbar la navegación entre pestañas, a ui_sistema_tokens la comparación entre claro y oscuro y a ux_recuperacion el fallo de respaldo. Devuelve los pasos para reproducir, el criterio de aceptación y un caso de control para cada hallazgo.
+| Entorno | Carpetas de la skill y los especialistas | Invocación |
+|---|---|---|
+| Codex | `.agents/skills/ux-ui-revision/` y `.codex/agents/` | `$ux-ui-revision` |
+| Claude Code | `.claude/skills/ux-ui-revision/`, `.claude/agents/`, `.agents/skills/ux-ui-revision/` y `.codex/agents/` | `/ux-ui-revision` |
+| Google Antigravity | `.agents/skills/ux-ui-revision/`, `.agents/agents/` y `.codex/agents/` | `/ux-ui-revision` en la app o CLI; en la IDE, pide «Usa la skill ux-ui-revision» |
+
+La [skill compartida](.agents/skills/ux-ui-revision/SKILL.md) y el [catálogo de especialistas](.agents/skills/ux-ui-revision/references/especialistas.md) son la referencia del flujo. Los perfiles nativos enlazan a la misma fuente en `.codex/agents/`; no mantengas tres copias de las instrucciones. Los nombres de Codex usan guiones bajos y los de Claude Code y Antigravity usan guiones.
+
+> Usa ux-ui-revision en Configuración de CN012. Compara la vista con la captura adjunta, corrige los desajustes dentro del alcance y verifica el antes y el después. Si el foco del menú lateral requiere un diagnóstico separado, consulta solo al especialista de sidebar y drawer. El agente principal aplica y verifica el ajuste.
+
+Si tu entorno no dispone de subagentes o navegador, sigue lo que puedas del flujo y marca como pendientes las verificaciones que no hayas realizado. La auditoría por sí sola no autoriza modificar archivos.
+
+Documentación: [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Code](https://code.claude.com/docs/en/skills), [subagentes de Claude Code](https://code.claude.com/docs/en/sub-agents), [Antigravity](https://antigravity.google/docs/skills) y [subagentes de Antigravity](https://antigravity.google/docs/subagents).
 
 | Perfil | Encargo |
 |---|---|
@@ -33,7 +45,7 @@ Sube el contenido de la carpeta, incluidos `.github`, `.agents` y `.codex`. Acti
 
 El flujo toma una candidata de `evals/rules.json`, exige que detecte sus fallos y respete sus controles, y comprueba el resultado caso por caso frente a las reglas activas. Solo propone activarla cuando mejora los grupos de desarrollo y validación y conserva todos los aciertos previos. El borrador modifica el inventario de reglas activas. La revisión y la fusión quedan a cargo de la persona mantenedora.
 
-El banco inicial tiene 12 casos de marcado y dos candidatas en espera. Se probó la activación local de ambas. Cuando la cola se agota, el flujo espera nuevos casos y detectores. Los 19 perfiles se invocan en Codex para revisar un proyecto. La automatización de GitHub evalúa las reglas de HTML del banco.
+El banco inicial tiene 12 casos de marcado y dos candidatas en espera. Se probó la activación local de ambas. Cuando la cola se agota, el flujo espera nuevos casos y detectores. Los 19 perfiles están disponibles para revisión en los tres entornos. La automatización de GitHub evalúa las reglas de HTML del banco.
 
 ### Agregar una mejora
 
