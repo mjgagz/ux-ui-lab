@@ -6,12 +6,20 @@ description: Audita y mejora componentes y flujos web con criterios verificables
 # Revisión UX/UI
 
 1. Delimita una tarea real, la ruta, el rol de usuario y el estado inicial. Examina la interfaz y el código disponibles. Captura los resultados iniciales antes de cambiar la implementación.
-2. Elige en [especialistas.md](references/especialistas.md) un perfil por componente o problema. Carga [criterios.md](references/criterios.md) si aplica un criterio transversal. Usa un perfil de agente cuando el entorno lo admita y la tarea autorice delegar. Dale la ruta, el componente, la tarea, los estados relevantes y el criterio de cierre.
+2. Elige en [especialistas.md](references/especialistas.md) un perfil por componente o problema. Carga [criterios.md](references/criterios.md) si aplica un criterio transversal. Consulta un perfil solo cuando haya una pregunta que pueda cambiar la decisión, según [Delegación selectiva](#delegación-selectiva).
 3. Para cada hallazgo, registra ruta, rol, estado, pasos, resultado observado, consecuencia para la tarea, criterio aplicable y prueba de aceptación. Distingue las comprobaciones ejecutadas de las hipótesis, y los criterios WCAG de las recomendaciones de interacción.
 4. Si el usuario pide implementar, reutiliza los componentes y valida al menos el estado corregido y un estado que deba conservarse. Evalúa también el flujo con teclado y en pantallas estrechas cuando la interacción dependa de ellos. Usa datos ficticios para ensayar acciones con consecuencias operativas.
 5. Cierra la revisión cuando la evidencia cubra los criterios del encargo o identifique una verificación pendiente. Cuando un hallazgo sea reutilizable, registra el escenario que reproduce el fallo y un control que ya funciona. Si la regla se puede comprobar con HTML renderizado, sigue el flujo de evolución del README. Para foco, movimiento, comportamiento asíncrono o comprensión, usa el tipo de prueba capaz de observar ese resultado.
 
 Entrega primero los hallazgos que dificultan o bloquean la tarea. Si un hallazgo depende de la ejecución, la inspección estática determina dónde buscar y la prueba en navegador confirma el resultado.
+
+## Delegación selectiva
+
+El agente principal conserva la revisión, la implementación y la verificación final. No delegues por defecto ni convoques perfiles para repetir una auditoría. Si el problema ya está claro, corrígelo y verifícalo directamente.
+
+- **Cuándo llamar a alguien.** Si una duda concreta puede cambiar el diagnóstico o la solución y el entorno y el encargo permiten delegar, consulta como máximo a un especialista por encargo. Para una inconsistencia de estilos que se repite entre vistas, consulta a `ui_sistema_tokens`. Para un problema de foco del menú lateral, consulta a `ui_sidebar_drawer`. No abras una segunda consulta sin autorización.
+- **Qué pedirle.** Dale únicamente la ruta, el componente, el estado, la captura o fragmento relevante y una pregunta verificable. Pídele diagnóstico con evidencia y un criterio de cierre. No le encargues revisar toda la vista, repetir capturas que ya existen ni modificar el código.
+- **Cómo cerrar.** El principal evalúa el hallazgo, decide y aplica la corrección si estaba autorizada, y verifica el caso corregido y el control. En el bucle visual, reutiliza la consulta al especialista: no inicies otra por cada ronda. Si no puedes delegar, realiza la comprobación directamente o marca lo que no se pudo verificar.
 
 ## Mejora visual a partir de capturas
 
