@@ -29,6 +29,16 @@ Documentación: [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Co
 
 Cada especialista trae un criterio de aceptación para el área que revisa. Cuando el problema esté corregido y el caso pase, conserva la prueba como regresión. Los estándares y estudios transversales están en [los criterios de revisión](.agents/skills/ux-ui-revision/references/criterios.md).
 
+### Definición guiada: de una idea a un trabajo listo para desarrollar
+
+Usa este modo cuando tengas una idea, pero quieras decidir el alcance y el resultado antes de tocar el código. El agente hace una pregunta por turno, aprovecha lo ya respondido, recomienda una opción cuando ayuda y cierra con una ficha breve para tu aprobación.
+
+- **Codex:** `Usa $ux-ui-revision en modo definición guiada: quiero simplificar la entrega de material en móvil.`
+- **Claude Code y Antigravity (app o CLI):** `/ux-ui-revision modo definición guiada: quiero simplificar la entrega de material en móvil.`
+- **Antigravity (IDE):** pide «Usa la skill ux-ui-revision en modo definición guiada» seguido de tu idea.
+
+Si solo quieres definir, recibirás la ficha, no cambios en el proyecto. Para empezar a desarrollar responde «Apruebo, implementa». Consulta el [método y el ejemplo de entrevista](.agents/skills/ux-ui-revision/references/definicion-guiada.md).
+
 ### Modo ahorro para capturas
 
 Añade `modo ahorro` a la invocación de la skill en cualquiera de los tres entornos. Ejemplo: «Usa ux-ui-revision en modo ahorro para la vista de Solicitudes a 390 px. Compara con la captura adjunta y corrige las diferencias importantes sin cambiar el flujo».

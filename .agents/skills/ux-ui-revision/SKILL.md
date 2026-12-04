@@ -5,6 +5,8 @@ description: Audita y mejora componentes y flujos web con criterios verificables
 
 # Revisión UX/UI
 
+Si el usuario pide «modo definición guiada», «primero hazme preguntas» o quiere definir una idea antes de desarrollarla, sigue [Definición guiada](references/definicion-guiada.md) como paso previo. No abras la revisión ni implementes mientras esté abierta la entrevista. Si el encargo ya es concreto y no pide este modo, sigue el flujo normal sin agregar preguntas innecesarias.
+
 1. Delimita una tarea real, la ruta, el rol de usuario y el estado inicial. Examina la interfaz y el código disponibles. Captura los resultados iniciales antes de cambiar la implementación.
 2. Elige en [especialistas.md](references/especialistas.md) un perfil por componente o problema. Carga [criterios.md](references/criterios.md) si aplica un criterio transversal. Consulta un perfil solo cuando haya una pregunta que pueda cambiar la decisión, según [Delegación selectiva](#delegación-selectiva).
 3. Para cada hallazgo, registra ruta, rol, estado, pasos, resultado observado, consecuencia para la tarea, criterio aplicable y prueba de aceptación. Distingue las comprobaciones ejecutadas de las hipótesis, y los criterios WCAG de las recomendaciones de interacción.
