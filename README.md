@@ -29,6 +29,12 @@ Documentación: [Codex](https://learn.chatgpt.com/docs/build-skills), [Claude Co
 
 Cada especialista trae un criterio de aceptación para el área que revisa. Cuando el problema esté corregido y el caso pase, conserva la prueba como regresión. Los estándares y estudios transversales están en [los criterios de revisión](.agents/skills/ux-ui-revision/references/criterios.md).
 
+### Modo ahorro para capturas
+
+Añade `modo ahorro` a la invocación de la skill en cualquiera de los tres entornos. Ejemplo: «Usa ux-ui-revision en modo ahorro para la vista de Solicitudes a 390 px. Compara con la captura adjunta y corrige las diferencias importantes sin cambiar el flujo».
+
+El modo limita la ejecución a una vista, hasta dos rondas y hasta tres capturas nuevas en total. Usa una segunda ronda solo si queda una diferencia importante. No amplía el alcance sin autorización. Estos límites controlan el trabajo, no garantizan un consumo fijo de tu plan.
+
 ## Ejecutarlo en local
 
 ```sh
