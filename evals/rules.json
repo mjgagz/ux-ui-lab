@@ -1,4 +1,9 @@
 {
-  "active": ["pestana-panel"],
-  "candidates": ["grupo-opcion-unica", "mensaje-estado"]
+  "active": [
+    "pestana-panel",
+    "grupo-opcion-unica"
+  ],
+  "candidates": [
+    "mensaje-estado"
+  ]
 }
